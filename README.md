@@ -5,7 +5,7 @@
 <h1 align="center">Omakase</h1>
 
 <p align="center">
-  <b>A scratchpad that does work where your cursor is.</b><br>
+  <b>Think at the cursor.</b><br>
   Local Markdown notes · PDFs and web pages beside the note · tables that calculate · optional AI
 </p>
 
