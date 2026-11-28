@@ -88,7 +88,7 @@ The first launch can take a few seconds longer than later ones. That is normal.
 | Select text, then use the toolbar | Format without writing Markdown. |
 | `Ctrl+L` | Open the launcher. Every action is listed here, so you never need to memorise one. |
 | Hold `Alt` | See the X-ray: hints for what you can do right now. |
-| `Ctrl+Shift+F` | Search across all your notes. |
+| Drag a PDF into the window | Open it beside your note. `Ctrl+F` searches it; **Snip PDF Region** copies a passage. |
 | `Ctrl+Z` | Undo anything, including an AI change. |
 
 On macOS, use `Cmd` for `Ctrl` and `Option` for `Alt`. For a guided introduction, run **Start Interactive Guide** from the launcher.
