@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/itama8/omakase-releases/releases"><b>Download</b></a> ·
+  <a href="https://github.com/itama8/omakase-releases/releases/tag/v0.1.0-test.78"><b>Download</b></a> ·
   <a href="https://omakase.wait-list.workers.dev">Website</a> ·
   <a href="#first-five-minutes">First five minutes</a> ·
   <a href="https://github.com/itama8/omakase-releases/issues/new/choose">Report an issue</a>
