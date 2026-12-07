@@ -1,0 +1,56 @@
+name: Update the home Download link
+
+on:
+  release:
+    types: [published, unpublished, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-download-link
+
+jobs:
+  update-download-link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Link to the most recently published versioned release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          index_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"
+          release_url=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq -er --arg index "$index_url" '
+              [.[][] | select(.draft == false and .published_at != null)
+                | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+(-test\\.[0-9]+|-nightly\\.[0-9]{8}\\.[0-9]+)?$"))]
+              | (max_by(.published_at) | .html_url) // $index
+            ')
+          python3 - "$release_url" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          readme = Path("README.md")
+          updated, count = re.subn(
+              r'<a href="[^"]+"><b>Download</b></a>',
+              lambda match: f'<a href="{sys.argv[1]}"><b>Download</b></a>',
+              readme.read_text(),
+          )
+          if count != 1:
+              raise SystemExit("Expected exactly one home Download link")
+          readme.write_text(updated)
+          PY
+          if git diff --quiet -- README.md; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Point home Download to the latest release"
+          git push origin HEAD:main
