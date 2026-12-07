@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a problem in an Omakase test build
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Omakase! **Do not attach API keys or private notes.**
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows x64
+        - macOS (Apple Silicon)
+        - Linux x64 (AppImage)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Omakase version
+      description: Shown in Help & Settings or in the downloaded file name.
+      placeholder: "0.1.0-test.78"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A short description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open...
+        2. Run...
+        3. See error...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.

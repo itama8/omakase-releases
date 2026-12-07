@@ -1,0 +1,20 @@
+name: Feedback or suggestion
+description: Share usability feedback or suggest an improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share what worked well, what felt rough, or what you'd like to see next. **Do not include API keys or private notes.**
+  - type: input
+    id: version
+    attributes:
+      label: Omakase version (optional)
+      placeholder: "0.1.0-test.78"
+  - type: textarea
+    id: details
+    attributes:
+      label: Feedback
+      description: Describe your workflow and what would make it better.
+    validations:
+      required: true
