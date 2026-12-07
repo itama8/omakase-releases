@@ -1,0 +1,39 @@
+name: Transfer Test.78 macOS packages
+
+on:
+  push:
+    branches: [ci/test78-macos-transfer]
+
+permissions:
+  contents: write
+
+jobs:
+  attach-macos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify and append the macOS release packages
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_URL: ${{ secrets.TEST78_MAC_ARTIFACT_URL }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --proto '=https' --location --output macos.zip "$ARTIFACT_URL"
+          mkdir macos-assets
+          unzip -q macos.zip -d macos-assets
+          cd macos-assets
+          sha256sum --check --strict SHA256SUMS-macos.txt
+          jq -e '.version == "0.1.0-test.78" and .platform == "macos" and .arch == "arm64" and .sourceCommit == "d8f3f19c76f41f2ad17887eea646e5da95962017"' BUILD-INFO-macos.json
+          repo=itama8/omakase-releases
+          tag=v0.1.0-test.78
+          gh api "repos/$repo/releases/472095905" > release.json
+          jq -e --arg tag "$tag" '.tag_name == $tag and .draft == false' release.json
+          for name in SHA256SUMS-macos.txt BUILD-INFO-macos.json Omakase-0.1.0-test.78-macos-arm64.{dmg,zip}; do
+            sha=$(sha256sum "$name" | cut -d ' ' -f 1)
+            if jq -e --arg name "$name" 'any(.assets[]; .name == $name)' release.json >/dev/null; then
+              jq -e --arg name "$name" --arg digest "sha256:$sha" 'any(.assets[]; .name == $name and .digest == $digest and .state == "uploaded")' release.json
+              continue
+            fi
+            gh release upload "$tag" -R "$repo" "$name"
+          done
